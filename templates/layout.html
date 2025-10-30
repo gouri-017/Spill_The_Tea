@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- bootstap scripts -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
     <title>{% block title %}{% endblock %} - My Blog Website</title>
     <link rel="stylesheet" href="styles.css">
 
@@ -20,6 +18,42 @@
 
 {% block navbar %}
     <h3>navbar</h3>
+<!-- Navigation -->
+<div class="container">
+    <nav class="navbar navbar-expand-lg bg-body-transparent ">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand  mb-0 h1" href="#">Navbar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">  menu
+<!--      <span class="navbar-toggler-icon"></span>-->
+            </button>
+            <div class="collapse navbar-collapse " id="navbarSupportedContent">
+                <ul class="navbar-nav  ms-auto py-4 py-lg-0 nav-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link px-lg-3 py-3 py-lg-4 " aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link px-lg-3 py-3 py-lg-4" href="#">Posts</a>
+                    </li>
+                     <li class="nav-item dropdown">
+                          <a class="nav-link dropdown-toggle px-lg-3 py-3 py-lg-4" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Actions
+                          </a>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">About us</a></li>
+                            <li><a class="dropdown-item" href="#">Contact us</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Give Feedback</a></li>
+                          </ul>
+                     </li>
+                </ul>
+                      <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                      </form>
+            </div>
+        </div>
+    </nav>
+</div>
 {% endblock  %}
 
 {% block content %}
@@ -31,7 +65,8 @@
 <!--    in this link add your personal portfolio website-->
         {% endblock  %}
     <!-- Bootstrap core JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
 
 </div>
 </body>
