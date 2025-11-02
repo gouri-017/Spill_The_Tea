@@ -13,7 +13,7 @@ class RegistrationForm(FlaskForm):
 
 class LoginForm(FlaskForm):
     email = StringField(label='Email', validators=[DataRequired(),Email()])
-    password = PasswordField(label='password', validators=[DataRequired()])
+    password = PasswordField(label='Password', validators=[DataRequired()])
     remember = BooleanField('Remember Me')
 
     submit = SubmitField("Log in")
