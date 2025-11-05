@@ -9,7 +9,7 @@
   --bs-body-font-weight: 400;
   --bs-body-line-height: 1.5;
   --bs-body-color: #212529;
-  --bs-body-bg: #FAF7F3;
+  --bs-body-bg: #f2f7fa;
   --bs-border-width: 1px;
   --bs-border-style: solid;
   --bs-border-color: #dee2e6;
@@ -10540,7 +10540,7 @@ blockquote {
   right: 0;
   z-index: 1030;
   border-bottom: 1px solid #dee2e6;
-  background-color: #FAF7F3;
+  background-color: #f2f7fa;
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 #mainNav .navbar-brand {
@@ -10567,13 +10567,13 @@ blockquote {
     color: #FAF7F3;
   }
   #mainNav .navbar-brand:focus, #mainNav .navbar-brand:hover {
-    color: rgba(255, 255, 200, 0.8);
+    color: rgba(25, 155, 200, 0.8);
   }
   #mainNav .navbar-nav > li.nav-item > a.nav-link {
     color: #FAF7F3;
   }
   #mainNav .navbar-nav > li.nav-item > a.nav-link:focus, #mainNav .navbar-nav > li.nav-item > a.nav-link:hover {
-    color: rgba(255, 255, 200, 0.8);
+    color: rgba(25, 155, 200, 0.8);
   }
 }
 @media (min-width: 992px) {
@@ -10596,7 +10596,7 @@ blockquote {
     color: #212529;
   }
   #mainNav.is-fixed .navbar-brand:focus, #mainNav.is-fixed .navbar-brand:hover {
-    color: #0085A1;
+    color:  ;
   }
   #mainNav.is-fixed .navbar-nav > li.nav-item > a {
     color: #212529;
@@ -10621,7 +10621,7 @@ header.masthead {
   padding-top: calc(8rem + 57px);
   padding-bottom: 8rem;
   background: no-repeat center center;
-  background-color: #BAD8B6;
+  background-color: #1e343d;
   background-size: cover;
   background-attachment: scroll;
 }

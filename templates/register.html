@@ -1,32 +1,11 @@
 {% extends "layout.html" %}
 
 
-{% block navbar %}
-<div class="container">
-      <nav class="navbar navbar-expand-lg navbar-dark bg-dark " id="mainNav">
-        <div class="container px-4 px-lg-5">
-          <a class="navbar-brand  mr-4" href="/"> <i class="fa fa-coffee" aria-hidden="true"></i> SpillTheTea <i class="fa fa-coffee" aria-hidden="true"></i> </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">  Menu </button>
-          <div class="collapse navbar-collapse " id="navbarResponsive">
-            <div class="navbar-nav me-auto my-2 my-lg-0">
-<!--              <a class="nav-link px-lg-3 py-3 py-lg-4 " aria-current="page" href="{{ url_for('home') }}">Home</a>-->
-            </div>
-<!--            navbar right side-->
-            <div class="navbar-nav">
-               <a class="nav-link px-lg-3 py-3 py-lg-4 " aria-current="page" href="{{ url_for('home') }}">Home</a>
-               <a class="nav-link px-lg-3 py-3 py-lg-4 " aria-current="page" href="{{ url_for('about') }}">About</a>
 
-            </div>
-          </div>
-        </div>
-
-      </nav>
-  </div>
-{% endblock  %}
-
+<!--heading_light_white_color = #FAF7F3-->
 
 {% block content %}
-<div class=" container content-section py-4  justify-content-center px-4 px-lg-5">
+<div class=" container content-section py-4 justify-content-center px-4 px-lg-5 pt-5">
     <form action="" method="post" novalidate>
       {{ form.hidden_tag() }}
       {% with messages = get_flashed_messages(with_categories=true) %}
@@ -94,7 +73,8 @@
         </div>
          <div class="form-group py-4">
             {{ form.submit(class="btn btn-outline-info") }}
-          </div></fieldset>
+          </div>
+      </fieldset>
     </form>
   <div class="border-top pt-3">
     <small class="text-muted">
