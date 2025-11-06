@@ -3,6 +3,8 @@ from flask_bcrypt import Bcrypt
 from dotenv import load_dotenv
 import os
 from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager
+login_manager = LoginManager()
 
 load_dotenv(os.path.join(os.path.dirname(__file__),'.env'))
 load_dotenv(os.path.join(os.path.dirname(__file__),'.env'))
@@ -14,5 +16,7 @@ app.config['SECRET_KEY'] = os.getenv('secretkey')
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{db_path}"
 db = SQLAlchemy(app)
 bcrypt = Bcrypt(app)
-
+login_manager.init_app(app)
+login_manager.login_view = 'login'
+login_manager.login_message_category = 'info'
 from SpillTheTea import routes

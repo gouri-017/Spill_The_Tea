@@ -1,4 +1,5 @@
 from SpillTheTea import app,db,bcrypt
+from flask_login import login_required,login_user,logout_user,current_user
 from flask import render_template, request, redirect, url_for, flash
 from SpillTheTea.forms import RegistrationForm,LoginForm
 from SpillTheTea.user_models import User,Post
@@ -18,26 +19,25 @@ def about():
 
 @app.route('/login',methods=['GET','POST'])
 def login():
-    # if current_user.is_authenticated:
-    #     return redirect(url_for('home'))
+    if current_user.is_authenticated:
+        return redirect(url_for('home'))
     form = LoginForm()
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data).first()
         if user and bcrypt.check_password_hash(user.password, form.password.data):
-            flash("yes user exists in the database")
+            login_user(user,remember=form.remember.data)
+            next_page = request.args.get('next')
             print(user)
+            return redirect(next_page) if next_page else  redirect(url_for('home'))
         else:
-            flash("no such user exists!")
-    #     #     login_user(user,remember=form.remember.data)
-    #     #     return redirect(url_for('home'))
-    # else:
-    #     flash("Unsuccessful Log in! Check email or Password.",'danger')
+            flash("Unsuccessful Log in! Check email or Password.",'danger')
+
     return render_template("login.html",form=form)
 
 @app.route('/register',methods=['GET','POST'])
 def register():
-    # if current_user.is_authenticated:
-    #     return redirect(url_for('home'))
+    if current_user.is_authenticated:
+        return redirect(url_for('home'))
     form = RegistrationForm()
     if form.validate_on_submit():
         hashed_pw = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
@@ -66,7 +66,12 @@ def contact():
 #
     return render_template("contact.html",form_submitted=False)
 
-# @app.route('/logout')
-# def logout():
-#     logout_user()
-#     return redirect(url_for('home'))
+@app.route('/logout')
+def logout():
+    logout_user()
+    return redirect(url_for('home'))
+
+@app.route('/account')
+@login_required
+def account():
+    return render_template('account.html')
