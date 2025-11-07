@@ -1,7 +1,8 @@
+
 from SpillTheTea import app,db,bcrypt
 from flask_login import login_required,login_user,logout_user,current_user
 from flask import render_template, request, redirect, url_for, flash
-from SpillTheTea.forms import RegistrationForm,LoginForm
+from SpillTheTea.forms import RegistrationForm,LoginForm,UpdateAccountForm
 from SpillTheTea.user_models import User,Post
 
 @app.route('/')
@@ -71,7 +72,18 @@ def logout():
     logout_user()
     return redirect(url_for('home'))
 
-@app.route('/account')
+@app.route('/account',methods=['POST',"GET"])
 @login_required
 def account():
-    return render_template('account.html')
+    form = UpdateAccountForm()
+    if form.validate_on_submit():
+        current_user.username = form.username.data
+        current_user.email = form.email.data
+        db.session.commit()
+        flash("Your Account has been updated!",'success')
+        return redirect(url_for('account'))
+    elif request.method == "GET":
+        form.username.data = current_user.username
+        form.email.data = current_user.email
+    image_file = url_for('static',filename='profile_pics/'+ current_user.image_file)
+    return render_template('account.html',image_file=image_file,form=form)
