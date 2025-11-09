@@ -43,9 +43,16 @@
           {% endif %}
         </div>
 <!--show the remember me box here -->
+          <div class="form-check">
+              {{ form.remember(class="form-check-input") }}
+              {{ form.remember.label(class="form-check-label") }}
+          </div>
          <div class="form-group py-4">
             {{ form.submit(class="btn btn-outline-info") }}
           </div>
+          <small class="text-muted ml-2">
+              <a href="#">Forgot Password </a>
+          </small>
       </fieldset>
     </form>
        <div class="border-top pt-3">

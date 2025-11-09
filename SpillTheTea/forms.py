@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField,FileAllowed
 from flask_login import current_user
-from wtforms import StringField,PasswordField,SubmitField,BooleanField
+from wtforms import StringField,PasswordField,SubmitField,BooleanField,TextAreaField
 from wtforms.validators import DataRequired, Length, EqualTo, Email, ValidationError
 from SpillTheTea.user_models import User,Post
 
@@ -48,3 +48,9 @@ class UpdateAccountForm(FlaskForm):
             user = User.query.filter_by(email=email.data).first()
             if user:
                 raise ValidationError("Email Already Exists!")
+
+
+class PostForm(FlaskForm):
+    title = StringField(label='Title', validators=[DataRequired()])
+    content =TextAreaField('Content',validators=[DataRequired()])
+    submit = SubmitField('Create Post')

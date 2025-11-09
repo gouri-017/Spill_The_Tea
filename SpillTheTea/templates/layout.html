@@ -58,6 +58,9 @@ grey DBDBDB-->
             <div class="collapse navbar-collapse " id="navbarResponsive">
                 <ul class="navbar-nav  ms-auto py-4 py-lg-0 nav-tabs">
                     {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                            <a class="nav-link px-lg-3 py-3 py-lg-4 " aria-current="page" href="{{ url_for('new_post',filename='create_post.html') }}">New Post</a>
+                         </li>
                          <li class="nav-item">
                             <a class="nav-link px-lg-3 py-3 py-lg-4 " aria-current="page" href="{{ url_for('logout',filename='login.html') }}">Logout</a>
                          </li>
