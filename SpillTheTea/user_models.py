@@ -17,12 +17,12 @@ class User(db.Model,UserMixin):
     # well hash these image files later and they will have a default image
     # the dunder method and the scr method is for how it will be printed when we try to print a object
     def __repr__(self):
-        return f" User: {self.username}-->>:  {self.email}===({self.image_file})  "
+        return f" User: {self.username}:--  {self.email} ==({self.image_file})  "
 
 
 
 
-class Post(db.Model,UserMixin):
+class Post(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     title = db.Column(db.String(100), nullable=False)
     date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)

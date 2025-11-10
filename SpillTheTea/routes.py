@@ -3,13 +3,15 @@ import os
 from PIL import Image
 from SpillTheTea import app,db,bcrypt
 from flask_login import login_required,login_user,logout_user,current_user
-from flask import render_template, request, redirect, url_for, flash
+from flask import render_template, request, redirect, url_for, flash,abort
 from SpillTheTea.forms import RegistrationForm,LoginForm,UpdateAccountForm,PostForm
 from SpillTheTea.user_models import User,Post
 
 @app.route('/')
+@app.route('/home')
 def home():
-    return render_template("index.html")
+    posts = Post.query.all()
+    return render_template("index.html",posts=posts)
 
 @app.route('/add')
 def add():
@@ -86,6 +88,7 @@ def save_picture(form_picture):
     i.save(picture_path)
     return picture_fn
 
+#  default user image still takes full space
 
 @app.route('/account',methods=['POST',"GET"])
 @login_required
@@ -115,6 +118,37 @@ def account():
 def new_post():
     form = PostForm()
     if form.validate_on_submit():
+        post = Post(title=form.title.data,content = form.content.data,author=current_user)
+        db.session.add(post)
+        db.session.commit()
         flash("post created",'success')
         return redirect(url_for('home'))
-    return render_template('create_post.html',form=form)
+    return render_template('create_post.html',form=form,
+                           legend='New Post')
+
+
+@app.route('/post/<int:post_id>')
+def post(post_id):
+    # post = Post.query.get(post_id)
+    post = Post.query.get_or_404(post_id)
+    return render_template('post.html',post=post)
+
+@app.route('/post/<int:post_id>/update',methods=['POST',"GET"])
+@login_required
+def update_post(post_id):
+    post = Post.query.get_or_404(post_id)
+    if post.author != current_user:
+        abort(403)
+    form = PostForm()
+    if form.validate_on_submit():
+        post.title = form.title.data
+        post.content = form.content.data
+        db.session.commit()
+        flash("Your Post has been Updated!",'success')
+        return redirect(url_for('post',post_id=post.id))
+    if request.method == 'GET':
+        form.title.data=post.title
+        form.content.data=post.content
+    return render_template('create_post.html',form=form,
+                           legend='Update Post')
+
