@@ -1,19 +1,19 @@
 import secrets
 import os
-
-from IPython.core.release import author
 from PIL import Image
-from SpillTheTea import app,db,bcrypt
+from SpillTheTea import app,db,bcrypt,mail
 from flask_login import login_required,login_user,logout_user,current_user
 from flask import render_template, request, redirect, url_for, flash,abort
-from SpillTheTea.forms import RegistrationForm,LoginForm,UpdateAccountForm,PostForm
+from SpillTheTea.forms import RegistrationForm,LoginForm,UpdateAccountForm,PostForm,RequestResetForm,ResetPasswordForm
 from SpillTheTea.user_models import User,Post
+from flask_mail import Message
 
 @app.route('/')
 @app.route('/home')
 def home():
     page = request.args.get('page', 1, type=int)
     posts = Post.query.order_by(Post.date_posted.desc()).paginate(page=page, per_page=5)
+    # print(User.query.all())
     return render_template("index.html",posts=posts)
 
 @app.route('/add')
@@ -175,3 +175,46 @@ def user_posts(username):
         .order_by(Post.date_posted.desc())\
         .paginate(page=page, per_page=5)
     return render_template("user_posts.html",posts=posts, user=user)
+
+
+def send_reset_email(user):
+    token = user.get_reset_token()
+    msg = Message('Password Reset request', sender= 'noreply@gmail.com',recipients=[user.email])
+    msg.body=f'''' To reset your Password ,visit the following link:
+    {url_for('reset_token', token = token,_external=True)}
+If you did not make this request simply ignore this email and no changes will be Made.'''
+    mail.send(msg)
+    print(msg)
+
+@app.route('/reset_password',methods=['POST','GET'])
+def reset_request():
+    if current_user.is_authenticated:
+        return redirect(url_for('home'))
+    form = RequestResetForm()
+    if form.validate_on_submit():
+        user = User.query.filter_by(email=form.email.data).first()
+        send_reset_email(user)
+        flash("An Email has been sent with the instructions to Reset your Password.",'info')
+        return redirect(url_for('login'))
+    return render_template("reset_request.html", title='Reset Password', form=form)
+
+
+@app.route('/reset_password/<token>',methods=['POST','GET'])
+def reset_token(token):
+    if current_user.is_authenticated:
+        return redirect(url_for('home'))
+    user = User.verify_reset_token(token)
+    if user is None:
+        flash("That is an Invalid or Expired Token.",'warning')
+        return redirect(url_for('reset_request'))
+    form = ResetPasswordForm()
+    if form.validate_on_submit():
+        hashed_pw = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
+        user.password = hashed_pw
+        db.session.commit()
+        # print(user)
+        flash("Your Password has been Updated!", 'success')
+        return redirect(url_for('login'))
+
+    return render_template("reset_token.html",form=form,title='Reset Password')
+
