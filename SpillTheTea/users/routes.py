@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template,url_for,flash,request,redirect
+from flask import Blueprint, render_template, url_for, flash, request, redirect, current_app
 from flask_login import login_required,login_user,logout_user,current_user
 from SpillTheTea import db,bcrypt
 from SpillTheTea.user_models import User,Post
@@ -55,7 +55,15 @@ def account():
     if form.validate_on_submit():
         if form.picture.data:
             if current_user.image_file != "default.jpg":
-                os.remove(os.path.join(users.root_path,'static/profile_pics',current_user.image_file))
+                old_pic_path = os.path.join(
+                    current_app.root_path,
+                    'static',
+                    'profile_pics',
+                    current_user.image_file
+                )
+                if os.path.exists(old_pic_path):
+                    os.remove(old_pic_path)
+
             picture_file = save_picture(form.picture.data)
             current_user.image_file = picture_file
 
@@ -63,7 +71,7 @@ def account():
         current_user.email = form.email.data
         db.session.commit()
         flash("Your Account has been updated!",'success')
-        return redirect(url_for('main.account'))
+        return redirect(url_for('users.account'))
     elif request.method == "GET":
         form.username.data = current_user.username
         form.email.data = current_user.email

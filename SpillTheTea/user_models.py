@@ -1,5 +1,6 @@
 from datetime import datetime
-from SpillTheTea import db,login_manager,app
+from SpillTheTea import db,login_manager
+from flask import current_app
 from flask_login import UserMixin
 from itsdangerous import URLSafeTimedSerializer as Serializer
 
@@ -19,12 +20,12 @@ class User(db.Model,UserMixin):
     # the dunder method and the scr method is for how it will be printed when we try to print a object
 
     def get_reset_token(self):
-        s = Serializer(app.config['SECRET_KEY'])
+        s = Serializer(current_app.config['SECRET_KEY'])
         return s.dumps({'user_id':self.id})
 
     @staticmethod
     def verify_reset_token(token,expires_sec=1800):
-        s = Serializer(app.config['SECRET_KEY'])
+        s = Serializer(current_app.config['SECRET_KEY'])
         try:
             user_id = s.loads(token,max_age=expires_sec)['user_id']
         except:
