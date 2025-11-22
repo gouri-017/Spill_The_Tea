@@ -10596,7 +10596,7 @@ blockquote {
     color: #212529;
   }
   #mainNav.is-fixed .navbar-brand:focus, #mainNav.is-fixed .navbar-brand:hover {
-    color:  ;
+    color:  #0085A1;
   }
   #mainNav.is-fixed .navbar-nav > li.nav-item > a {
     color: #212529;
@@ -10609,7 +10609,9 @@ blockquote {
     transform: translate3d(0, 100%, 0);
   }
 }
-
+.navbar-margin {
+    margin-top :5rem;
+}
 footer {
   padding-top: 3rem;
   padding-bottom: 3rem;
@@ -10739,8 +10741,7 @@ header.masthead .post-heading .meta a {
 .post-preview > .post-meta > a {
   text-decoration: none;
 }
-.navbar-margin{
-margin-top : 5rem;}
+
 .content-section {
   background: #ffffff;
   padding: 10px 20px;
