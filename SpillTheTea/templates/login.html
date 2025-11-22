@@ -1,21 +1,11 @@
 {% extends "layout.html" %}
 
 {% block content %}
-  <div class=" container content-section py-4  justify-content-center px-4 px-lg-5 pt-5 ">
+  <div class=" navbar-margin container content-section py-4  justify-content-center px-4 px-lg-5 pt-5 ">
     <form action="" method="post" novalidate>
       {{ form.hidden_tag() }}
-        {% with messages = get_flashed_messages(with_categories=true) %}
-  {% if messages %}
-    {% for category, message in messages %}
-      <div class="alert alert-{{ category }}">
-        {{ message }}
-      </div>
-    {% endfor %}
-  {% endif %}
-{% endwith %}
       <fieldset class="form-group">
         <legend class="border-bottom mb-4">Log In</legend>
-
          <div class="form-group">
           {{ form.email.label(class="form-control-label") }}
           {% if form.email.errors %}
@@ -42,25 +32,26 @@
             {{ form.password(class="form-control-lg  form-control") }}
           {% endif %}
         </div>
-<!--show the remember me box here -->
           <div class="form-check">
               {{ form.remember(class="form-check-input") }}
               {{ form.remember.label(class="form-check-label") }}
           </div>
+           </fieldset>
          <div class="form-group py-4">
             {{ form.submit(class="btn btn-outline-info") }}
-          </div>
+
           <small class="text-muted ml-2">
               <a href="{{ url_for('users.reset_request') }}">Forgot Password </a>
           </small>
-      </fieldset>
-    </form>
+     </div>
+     </form>
        <div class="border-top pt-3">
     <small class="text-muted">
       Need An Account?
       <a href="{{ url_for('users.register') }}" class="ml-2"> Register Here</a>
     </small>
   </div>
+
   </div>
 
 {% endblock content %}

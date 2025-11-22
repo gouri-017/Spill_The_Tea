@@ -2,21 +2,11 @@
 
 {% block content %}
 
-<div class=" container content-section py-4  justify-content-center px-4 px-lg-5 pt-5 ">
+<div class=" navbar-margin container content-section py-4 px-4 px-lg-5 pt-5 ">
     <form action="" method="post" novalidate>
       {{ form.hidden_tag() }}
-        {% with messages = get_flashed_messages(with_categories=true) %}
-  {% if messages %}
-    {% for category, message in messages %}
-      <div class="alert alert-{{ category }}">
-        {{ message }}
-      </div>
-    {% endfor %}
-  {% endif %}
-{% endwith %}
       <fieldset class="form-group">
         <legend class="border-bottom mb-4">{{ legend }}</legend>
-
          <div class="form-group">
           {{ form.title.label(class="form-control-label") }}
           {% if form.title.errors %}

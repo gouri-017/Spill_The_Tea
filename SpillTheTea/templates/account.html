@@ -1,24 +1,16 @@
 {% extends "layout.html" %}
 {% block content %}
-
+<div class="navbar-margin content-section">
     <div class="media">
-    <img src="{{ image_file }}" class="rounded-circle account-img" width="125px" height="125px">
+    <img src="{{ image_file }}" class="rounded-circle account-img">
         <div class="media-body">
             <h2 class="account-heading">{{ current_user.username }}</h2>
             <p class="text-secondary"> {{ current_user.email }} </p>
         </div>
-<div class="content-section">
+         </div>
+
     <form method="POST" action="" enctype="multipart/form-data">
         {{ form.hidden_tag() }}
-        {% with messages = get_flashed_messages(with_categories=true) %}
-  {% if messages %}
-    {% for category, message in messages %}
-      <div class="alert alert-{{ category }}">
-        {{ message }}
-      </div>
-    {% endfor %}
-  {% endif %}
-{% endwith %}
         <fieldset class="form-group">
             <legend class="border-bottom mb-4"> Account Info </legend>
            <div class="form-group">
@@ -51,18 +43,17 @@
             {{ form.picture.label() }}
             {{ form.picture(class='form-control-file') }}
             {% if form.picture.errors %}
-            {% for error in form.picture.errors %}
-              <span class="text-danger"> {{ error }}</span><br>
-              {% endfor %}
+                {% for error in form.picture.errors %}
+                  <span class="text-danger"> {{ error }}</span><br>
+                {% endfor %}
             {% endif %}
         </div>
-
+ </fieldset>
         <div class="form-group py-4">
             {{ form.submit(class="btn btn-outline-info") }}
           </div>
-        </fieldset>
     </form>
 </div>
-    </div>
+
 
 {% endblock %}
