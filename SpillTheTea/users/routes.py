@@ -1,3 +1,5 @@
+
+
 from flask import Blueprint, render_template, url_for, flash, request, redirect, current_app
 from flask_login import login_required,login_user,logout_user,current_user
 from SpillTheTea import db,bcrypt
@@ -43,7 +45,7 @@ def register():
     return render_template("register.html",form=form)
 
 
-@users.route('/logout')
+@users.route('/logout',methods=['POST','GET'])
 def logout():
     logout_user()
     return redirect(url_for('main.home'))
@@ -84,7 +86,7 @@ def user_posts(username):
     user  =User.query.filter_by(username=username).first_or_404()
     posts = Post.query.filter_by(author=user)\
         .order_by(Post.date_posted.desc())\
-        .paginate(page=page, per_page=5)
+        .paginate(page=page, per_page=2)
     return render_template("user_posts.html",posts=posts, user=user)
 
 @users.route('/reset_password',methods=['POST','GET'])

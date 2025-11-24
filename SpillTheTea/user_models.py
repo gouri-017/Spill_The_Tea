@@ -16,8 +16,6 @@ class User(db.Model,UserMixin):
     image_file = db.Column(db.String(20), nullable=False, default="default.jpg")
     posts = db.relationship('Post',backref='author', lazy=True)
     password = db.Column(db.String(60),nullable = False)
-    # well hash these image files later and they will have a default image
-    # the dunder method and the scr method is for how it will be printed when we try to print a object
 
     def get_reset_token(self):
         s = Serializer(current_app.config['SECRET_KEY'])
