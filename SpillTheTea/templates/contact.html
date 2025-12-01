@@ -1,7 +1,5 @@
-<!DOCTYPE html>
 {% extends "layout.html" %}
-<html lang="en">
-    <body>
+
     {% block pageheader %}
     <!-- Page Header-->
         <header class="masthead" style="background-image: url('static/ocean.jpg')">
@@ -9,12 +7,8 @@
                 <div class="row gx-4 gx-lg-5 justify-content-center">
                     <div class="col-md-10 col-lg-8 col-xl-7">
                         <div class="page-heading">
-                             {% if form_submitted: %}
-                            <h1>Successfully sent your message</h1>
-                            {% else: %}
-                            <h1>Contact Me</h1>
-                            {% endif %}
-                            <span class="subheading">Have questions? I have answers.</span>
+                            <h1>Contact Us!</h1>
+                            <span class="subheading">Have questions? We have answers.</span>
                         </div>
                     </div>
                 </div>
@@ -22,6 +16,55 @@
         </header>
     {% endblock  %}
 
+{% block content %}
+<form method="post" action='' novalidate>
+    {{ form.hidden_tag() }}
+     <fieldset class="form-group">
+            <legend class="border-bottom mb-4"> Contact us! </legend>
+           <div class="form-group">
+            {{ form.username.label(class="form-control-label") }}
+            {% if form.username.errors %}
+            {{ form.username(class="form-control-lg  form-control is-invalid") }}
+            <div class="invalid-feedback">
+              {% for error in form.username.errors %}
+              <span> {{ error }}</span>
+              {% endfor %}
+            </div>
+          {% else %}
+            {{ form.username(class="form-control-lg  form-control") }}
+          {% endif %}
+        </div>
+            <div class="form-group">
+          {{ form.email.label(class="form-control-label") }}
+          {% if form.email.errors %}
+            {{ form.email(class="form-control-lg  form-control is-invalid") }}
+            <div class="invalid-feedback">
+              {% for error in form.email.errors %}
+              <span> {{ error }}</span>
+              {% endfor %}
+            </div>
+          {% else %}
+            {{ form.email(class="form-control-lg  form-control") }}
+          {% endif %}
+        </div>
+        <div class="form-group">
+          {{ form.message.label(class="form-control-label") }}
+          {% if form.message.errors %}
+            {{ form.message(class="form-control-lg  form-control is-invalid") }}
+            <div class="invalid-feedback">
+              {% for error in form.message.errors %}
+              <span> {{ error }}</span>
+              {% endfor %}
+            </div>
+          {% else %}
+            {{ form.message(class="form-control-lg  form-control") }}
+          {% endif %}
+        </div>
+ </fieldset>
+        <div class="form-group py-4">
+            {{ form.send(class="btn btn-outline-info") }}
+          </div>
 
-   </body>
-</html>
+</form>
+{% endblock %}
+
