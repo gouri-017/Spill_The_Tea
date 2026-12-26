@@ -1,0 +1,9 @@
+
+Flask
+Flask-Bcrypt
+python-dotenv
+Flask-SQLAlchemy
+Flask-Login
+Flask-Mail
+WTForms
+email-validator
